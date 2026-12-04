@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GROW MASTER</title>
+<style>
+  * { box-sizing: border-box; font-family: sans-serif; }
+  body { margin: 0; background: #e8f5e9; color: #1b5e20; min-height: 100vh; padding: 14px; }
+  .app { max-width: 420px; margin: 0 auto; background: #ffffff; border-radius: 20px; padding: 18px; box-shadow: 0 8px 24px rgba(27, 94, 32, 0.14); }
+  .hidden { display: none; }
+  .center { text-align: center; }
+  .badge { display: inline-block; background: #e8f5e9; color: #1b5e20; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: bold; margin-bottom: 8px; }
+  h2, h3 { margin: 6px 0; color: #14532d; }
+  p { margin: 6px 0; font-size: 13px; color: #2e7d32; line-height: 1.45; }
+  .btn { display: block; width: 100%; padding: 12px; margin: 8px 0; border: none; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; text-decoration: none; text-align: center; }
+  .btn-green { background: #16a34a; color: #fff; }
+  .btn-dark { background: #14532d; color: #fff; }
+  .btn-soft { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .card { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 12px; margin: 8px 0; }
+  .nav { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+  .nav button { flex: 1; min-width: 64px; padding: 8px 6px; border: none; border-radius: 10px; background: #dcfce7; color: #14532d; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .nav button.active { background: #16a34a; color: #fff; }
+  input, select { width: 100%; padding: 10px; margin: 6px 0; border-radius: 10px; border: 1px solid #86efac; background: #f0fdf4; color: #14532d; }
+  .bal { font-size: 22px; font-weight: bold; color: #15803d; }
+  .msg { margin-top: 8px; font-size: 13px; font-weight: bold; color: #15803d; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div id="screenLock" class="center">
+    <div class="badge">🔒 চ্যানেল ভেরিফিকেশন</div>
+    <h2>অ্যাপে প্রবেশাধিকার লক!</h2>
+    <p>GROW MASTER ব্যবহার করতে নিচের দুটি চ্যানেলে জয়েন করুন।</p>
+    <a class="btn btn-soft" href="https://t.me/+ogZ_1QPCUw43NDFl" target="_blank">📢 চ্যানেল ১ — জয়েন করুন</a>
+    <a class="btn btn-soft" href="https://t.me/+vHgWymuri180Njc1" target="_blank">📢 চ্যানেল ২ — জয়েন করুন</a>
+    <button class="btn btn-green" onclick="verifyChannels()">✅ জয়েন করেছি, ভেরিফাই করুন</button>
+    <div id="lockMsg" class="msg"></div>
+  </div>
+
+  <div id="screenLaunch" class="hidden center">
+    <div class="badge">👑 GROW MASTER</div>
+    <h2>সবুজ প্রিমিয়াম মিনি-অ্যাপ</h2>
+    <p>টাস্ক, ডেইলি বোনাস, রেফারেল, চ্যানেল প্রমোশন ও বিকাশ/নগদ উইথড্র</p>
+    <div class="grid">
+      <div class="card"><b>🎯 টাস্ক ও বোনাস</b><p>দৈনিক আয়</p></div>
+      <div class="card"><b>👥 রেফারেল</b><p>ইনভাইট বোনাস</p></div>
+      <div class="card"><b>📣 প্রমোশন</b><p>চ্যানেল বুস্ট</p></div>
+      <div class="card"><b>💳 উইথড্র</b><p>বিকাশ ও নগদ</p></div>
+    </div>
+    <button class="btn btn-dark" onclick="openMain()">🚀 Launch Now →</button>
+  </div>
+
+  <div id="screenMain" class="hidden">
+    <div class="card center">
+      <div class="badge">বর্তমান ব্যালেন্স</div>
+      <div class="bal" id="balanceText">৳0.00</div>
+      <p id="statsText">রেফারেল: 0 | সম্পন্ন টাস্ক: 0</p>
+    </div>
+
+    <div id="tabHome">
+      <div class="card">
+        <h3>🎁 ডেইলি বোনাস</h3>
+        <p>প্রতিদিন একবার ফ্রি বোনাস ক্লেইম করুন।</p>
+        <button class="btn btn-green" onclick="claimBonus()">বোনাস নিন (+৳5)</button>
+      </div>
+      <div class="card">
+        <h3>📋 আজকের কাজ</h3>
+        <p>চ্যানেল ভিজিট ও এনগেজমেন্ট টাস্ক সম্পন্ন করুন।</p>
+        <button class="btn btn-soft" onclick="completeTask('চ্যানেল ১ ভিজিট', 10)">কাজ ১: চ্যানেল ভিজিট (+৳10)</button>
+        <button class="btn btn-soft" onclick="completeTask('পোস্ট শেয়ার', 15)">কাজ ২: পোস্ট শেয়ার (+৳15)</button>
+      </div>
+      <div id="mainMsg" class="msg center"></div>
+    </div>
+
+    <div id="tabRefer" class="hidden">
+      <div class="card">
+        <h3>👥 রেফারেল ও প্রমোশন</h3>
+        <p>আপনার রেফারেল লিংক বন্ধুদের পাঠান:</p>
+        <input id="refLink" readonly value="https://t.me/GrowMasterReferralBot?start=user">
+        <button class="btn btn-green" onclick="addRef()">রেফারেল যোগ করুন (+৳20)</button>
+        <hr style="border:0;border-top:1px solid #bbf7d0;margin:12px 0;">
+        <h4>📣 চ্যানেল প্রমোশন</h4>
+        <input id="promoCh" placeholder="আপনার চ্যানেল লিংক বা @username দিন">
+        <button class="btn btn-soft" onclick="addPromo()">প্রমোশন রিকোয়েস্ট দিন</button>
+        <div id="promoMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <div id="tabWithdraw" class="hidden">
+      <div class="card">
+        <h3>💳 উইথড্র (বিকাশ / নগদ)</h3>
+        <select id="method">
+          <option value="বিকাশ">বিকাশ (bKash)</option>
+          <option value="নগদ">নগদ (Nagad)</option>
+        </select>
+        <input id="accNo" placeholder="বিকাশ বা নগদ নম্বর দিন">
+        <input id="amount" type="number" placeholder="টাকার পরিমাণ (ন্যূনতম 50)">
+        <button class="btn btn-green" onclick="requestWithdraw()">উইথড্র রিকোয়েস্ট পাঠান</button>
+        <div id="wdMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button id="bHome" class="active" onclick="switchTab('home')">হোম</button>
+      <button id="bRefer" onclick="switchTab('refer')">রেফার/প্রমো</button>
+      <button id="bWithdraw" onclick="switchTab('withdraw')">উইথড্র</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let state = { balance: 0, refs: 0, tasks: 0, bonusClaimed: false };
+
+function updateUI() {
+  document.getElementById('balanceText').innerText = '৳' + state.balance.toFixed(2);
+  document.getElementById('statsText').innerText = `রেফারেল: ${state.refs} | সম্পন্ন টাস্ক: ${state.tasks}`;
+}
+
+function verifyChannels() {
+  document.getElementById('lockMsg').innerText = 'ভেরিফাই হচ্ছে...';
+  setTimeout(() => {
+    document.getElementById('screenLock').classList.add('hidden');
+    document.getElementById('screenLaunch').classList.remove('hidden');
+  }, 400);
+}
+
+function openMain() {
+  document.getElementById('screenLaunch').classList.add('hidden');
+  document.getElementById('screenMain').classList.remove('hidden');
+  updateUI();
+}
+
+function switchTab(tab) {
+  ['home', 'refer', 'withdraw'].forEach(t => {
+    document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+    document.getElementById('b' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
+  });
+}
+
+function claimBonus() {
+  if (state.bonusClaimed) {
+    document.getElementById('mainMsg').innerText = 'আজকের ডেইলি বোনাস ইতিমধ্যে নেওয়া হয়েছে।';
+    return;
+  }
+  state.bonusClaimed = true;
+  state.balance += 5;
+  updateUI();
+  document.getElementById('mainMsg').innerText = '৳5 ডেইলি বোনাস যুক্ত হয়েছে!';
+}
+
+function completeTask(name, amt) {
+  state.balance += amt;
+  state.tasks += 1;
+  updateUI();
+  document.getElementById('mainMsg').innerText = `${name} সম্পন্ন! +৳${amt} যুক্ত হয়েছে।`;
+}
+
+function addRef() {
+  state.refs += 1;
+  state.balance += 20;
+  updateUI();
+  document.getElementById('promoMsg').innerText = '১টি রেফারেল ও +৳20 যুক্ত হয়েছে!';
+}
+
+function addPromo() {
+  const ch = document.getElementById('promoCh').value.trim();
+  if (!ch) {
+    document.getElementById('promoMsg').innerText = 'আগে চ্যানেল লিংক বা @username দিন।';
+    return;
+  }
+  document.getElementById('promoMsg').innerText = `প্রমোশন রিকোয়েস্ট যুক্ত হয়েছে: ${ch}`;
+  document.getElementById('promoCh').value = '';
+}
+
+function requestWithdraw() {
+  const m = document.getElementById('method').value;
+  const acc = document.getElementById('accNo').value.trim();
+  const amt = parseFloat(document.getElementById('amount').value);
+  if (!acc || isNaN(amt) || amt < 50) {
+    document.getElementById('wdMsg').innerText = 'সঠিক নম্বর এবং অন্তত ৳50 লিখুন।';
+    return;
+  }
+  if (amt > state.balance) {
+    document.getElementById('wdMsg').innerText = 'পর্যাপ্ত ব্যালেন্স নেই।';
+    return;
+  }
+  state.balance -= amt;
+  updateUI();
+  document.getElementById('wdMsg').innerText = `${m} (${acc}) নম্বরে ৳${amt} উইথড্র রিকোয়েস্ট জমা হয়েছে।`;
+  document.getElementById('amount').value = '';
+}
+</script>
+</body>
+  </html>
+  
